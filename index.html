@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SESI 11 - Redirecting Constructor</title>
+
+<style>
+body{
+    font-family: Arial, sans-serif;
+    background:#ffe6f2;
+    margin:0;
+    padding:20px;
+}
+
+.container{
+    max-width:900px;
+    margin:auto;
+    background:white;
+    padding:25px;
+    border-radius:15px;
+    box-shadow:0 0 10px rgba(0,0,0,0.1);
+}
+
+h1{
+    color:#e91e63;
+    text-align:center;
+}
+
+h2{
+    color:#d81b60;
+}
+
+.info{
+    background:#fff0f5;
+    padding:10px;
+    border-radius:10px;
+}
+
+pre{
+    background:#f4f4f4;
+    padding:15px;
+    border-radius:10px;
+    overflow:auto;
+}
+
+.button{
+    display:inline-block;
+    padding:12px 20px;
+    background:#e91e63;
+    color:white;
+    text-decoration:none;
+    border-radius:10px;
+    margin:5px;
+}
+
+.button:hover{
+    background:#c2185b;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>SESI 11 - Redirecting Constructor</h1>
+
+<div class="info">
+<p><b>Nama :</b> Nabila Amanda</p>
+<p><b>NIM :</b> 251410023</p>
+<p><b>Kelas :</b> SI 2A</p>
+</div>
+
+<h2>Pengertian</h2>
+
+<p>
+Redirecting Constructor adalah constructor yang digunakan untuk memanggil constructor lain
+dalam class yang sama menggunakan sintaks <b>: this(...)</b>.
+</p>
+
+<h2>Tujuan</h2>
+
+<ul>
+<li>Mengurangi duplikasi kode</li>
+<li>Mempermudah pembuatan objek</li>
+<li>Membuat program lebih rapi</li>
+<li>Menerapkan prinsip DRY (Don't Repeat Yourself)</li>
+</ul>
+
+<h2>Contoh Kode Dart</h2>
+
+<pre>
+import 'dart:math';
+
+class Circle {
+  final double radius;
+
+  Circle(this.radius);
+
+  Circle.fromDiameter(double diameter)
+      : this(diameter / 2);
+
+  Circle.fromCircumference(double circumference)
+      : this(circumference / (2 * pi));
+
+  Circle.fromArea(double area)
+      : this(sqrt(area / pi));
+
+  double get diameter => radius * 2;
+  double get circumference => 2 * pi * radius;
+  double get area => pi * radius * radius;
+}
+</pre>
+
+<h2>Penjelasan</h2>
+
+<p>
+Constructor utama menerima radius.
+Redirecting Constructor digunakan untuk membuat objek Circle dari diameter,
+keliling, dan luas tanpa menulis ulang logika yang sama.
+</p>
+
+<h2>Link Program</h2>
+
+<a class="button"
+href="https://dartpad.dev/?id=b99dc9341aaea664aea226744559eed4"
+target="_blank">
+Buka DartPad
+</a>
+
+<a class="button"
+href="https://gist.github.com/nabilaamanda2302/b99dc9341aaea664aea226744559eed4"
+target="_blank">
+Buka GitHub Gist
+</a>
+
+<h2>Kesimpulan</h2>
+
+<p>
+Redirecting Constructor digunakan untuk memanggil constructor lain dalam class yang sama
+dengan sintaks : this(...). Teknik ini membuat kode lebih ringkas dan mudah dipelihara.
+</p>
+
+</div>
+
+</body>
+</html>
